@@ -276,3 +276,4 @@ details.ch ul{margin:0;padding:0 22px 14px 52px;color:var(--muted);font-size:.9r
 .ch-flat .sum small{color:var(--muted);font-variant-numeric:tabular-nums;padding-right:16px}
 .ch-flat{background:var(--white);border-radius:16px;margin-bottom:8px}
 @media (max-width:520px){.mat-book{padding:16px;border-radius:22px}}
+#apps .links a{background:var(--white)}
