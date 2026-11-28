@@ -199,9 +199,9 @@ footer .brand{justify-content:center;margin:0 0 6px}
       <span lang="en">PhD in Management, University of Hull (UK); BAcc and MAcc, Chulalongkorn University. Teaches bachelor's, master's and doctoral students in Thai and international programmes. Research focuses on management accounting for SMEs, AI in accounting education, and PLS-SEM.</span>
     </p>
     <div class="stats">
-      <a class="stat on" href="research.html#journal"><b>24</b><span lang="th">บทความวารสาร</span><span lang="en">Journal articles</span></a>
-      <a class="stat" href="research.html#conference"><b>15</b><span lang="th">บทความประชุมวิชาการ</span><span lang="en">Conference papers</span></a>
-      <a class="stat" href="research.html#award"><b>2</b><span lang="th">รางวัล Best Paper</span><span lang="en">Best Paper awards</span></a>
+      <a class="stat on" href="research.html#journal"><b data-count="journal">24</b><span lang="th">บทความวารสาร</span><span lang="en">Journal articles</span></a>
+      <a class="stat" href="research.html#conference"><b data-count="conference">16</b><span lang="th">บทความประชุมวิชาการ</span><span lang="en">Conference papers</span></a>
+      <a class="stat" href="research.html#award"><b data-count="award">2</b><span lang="th">รางวัล Best Paper</span><span lang="en">Best Paper awards</span></a>
     </div>
   </div>
 </div></section>
@@ -250,10 +250,10 @@ footer .brand{justify-content:center;margin:0 0 6px}
   <div>
     <p class="kicker"><span lang="th">ผลงานวิจัย</span><span lang="en">Research</span></p>
     <h2><span lang="th">ผลงานตีพิมพ์</span><span lang="en">Publication Profile</span></h2>
-    <p><span lang="th">จำนวนผลงานจาก CV ณ 28 พ.ย. 2569</span><span lang="en">Counts from the CV as of 28 Nov 2026.</span></p>
-    <div class="meter m1"><div class="lab"><span lang="th">วารสารระดับชาติ (TCI)</span><span lang="en">National journals (TCI)</span><b>20</b></div><div class="track"><i style="width:100%"></i></div></div>
-    <div class="meter m2"><div class="lab"><span lang="th">ประชุมวิชาการ</span><span lang="en">Conference papers</span><b>15</b></div><div class="track"><i style="width:75%"></i></div></div>
-    <div class="meter m3"><div class="lab"><span lang="th">วารสารนานาชาติ (รวม Scopus Q3)</span><span lang="en">International journals (incl. Scopus Q3)</span><b>4</b></div><div class="track"><i style="width:20%"></i></div></div>
+    <p><span lang="th">นับจากรายการผลงานในหน้างานวิจัย</span><span lang="en">Counted from the publication list on the research page.</span></p>
+    <div class="meter m1"><div class="lab"><span lang="th">วารสารระดับชาติ (TCI)</span><span lang="en">National journals (TCI)</span><b data-count="jn">20</b></div><div class="track"><i data-bar="jn" style="width:100%"></i></div></div>
+    <div class="meter m2"><div class="lab"><span lang="th">ประชุมวิชาการ</span><span lang="en">Conference papers</span><b data-count="conference">16</b></div><div class="track"><i data-bar="conference" style="width:80%"></i></div></div>
+    <div class="meter m3"><div class="lab"><span lang="th">วารสารนานาชาติ (รวม Scopus Q3)</span><span lang="en">International journals (incl. Scopus Q3)</span><b data-count="ji">4</b></div><div class="track"><i data-bar="ji" style="width:20%"></i></div></div>
     <ul class="chips">
       <li><span lang="th">AI กับการศึกษาทางบัญชี</span><span lang="en">AI in accounting education</span></li>
       <li><span lang="th">Cloud accounting สำหรับ SMEs</span><span lang="en">Cloud accounting for SMEs</span></li>
@@ -284,4 +284,15 @@ footer .brand{justify-content:center;margin:0 0 6px}
 })();
 </script>
 
+<script>
+fetch('publications.csv').then(function(r){return r.text()}).then(function(t){
+  var lines=t.trim().split(/\r?\n/).slice(1),c={journal:0,conference:0,award:0,jn:0,ji:0};
+  lines.forEach(function(l){var j=l.indexOf('journal,')===5||/^\d+,journal,/.test(l),cf=/^\d+,conference,/.test(l);
+    if(j){c.journal++;if(/^\d+,journal,international,/.test(l))c.ji++;else c.jn++}
+    if(cf)c.conference++; if(/,[^,]*Award"?\s*$/i.test(l))c.award++});
+  document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=c[e.dataset.count]});
+  var mx=Math.max(c.jn,c.conference,c.ji)||1;
+  document.querySelectorAll('[data-bar]').forEach(function(e){e.style.width=(c[e.dataset.bar]/mx*100)+'%'});
+}).catch(function(){});
+</script>
 </body></html>
