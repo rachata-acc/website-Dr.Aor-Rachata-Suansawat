@@ -255,3 +255,16 @@ details.ch ul{margin:0;padding:0 22px 14px 52px;color:var(--muted);font-size:.9r
 .band>.wrap.about{padding-bottom:40px}
 @media (max-width:820px){.about-edu .timeline{grid-template-columns:1fr 1fr}.about-more{padding-bottom:56px}}
 @media (max-width:480px){.about-edu .timeline{grid-template-columns:1fr}}
+
+/* youtube highlight */
+.yt{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:20px;align-items:center;text-decoration:none;color:var(--ink);background:var(--white);border-radius:28px;padding:20px 24px;box-shadow:0 14px 30px -24px var(--plum);transition:transform .2s}
+.yt:hover{transform:translateY(-3px)}
+.yt-icon{width:56px;height:56px;border-radius:16px;background:var(--rose);display:flex;align-items:center;justify-content:center}
+.yt-icon svg{width:30px;height:30px;fill:#fff}
+.yt-text small{display:block;font-size:.78rem;font-weight:600;color:var(--rose-deep)}
+.yt-text b{display:block;color:var(--plum);font-size:1.05rem;font-weight:600}
+.yt-text>span{display:block;font-size:.85rem;color:var(--muted)}
+.yt-stats{text-align:center;font-size:.78rem;color:var(--muted);line-height:1.3}
+.yt-stats b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:600;color:var(--plum);font-variant-numeric:lining-nums}
+.yt-go{background:var(--rose);color:#fff;border-radius:999px;padding:9px 18px;font-size:.88rem;font-weight:500;white-space:nowrap}
+@media (max-width:820px){.yt{grid-template-columns:auto minmax(0,1fr);gap:14px}.yt-stats{display:inline-block}.yt-go{grid-column:1/-1;text-align:center}}
