@@ -236,7 +236,7 @@ html[lang="th"] .pub h3{font-family:var(--body);font-weight:600}
         if(p.index)b+='<span class="badge idx">'+esc(p.index)+'</span>';
         if(p.award)b+='<span class="badge award">🏆 '+esc(p.award)+'</span>';
         var go=p.link?'<a class="btn go" href="'+esc(p.link)+'" target="_blank" rel="noopener"><span lang="th">อ่านบทความ</span><span lang="en">Read paper</span></a>'
-          :'<a class="btn go alt" href="https://scholar.google.com/scholar?q='+encodeURIComponent(p.title)+'" target="_blank" rel="noopener"><span lang="th">ค้นใน Google Scholar</span><span lang="en">Find on Google Scholar</span></a>';
+          :'';
         return '<article class="pub"><div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.authors)+' · <em>'+esc(p.venue)+'</em></p><div class="badges">'+b+'</div></div>'+go+'</article>'}).join('')+'</section>'}).join('')}
   function setFilter(f){filter=f;document.querySelectorAll('.filters button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});render()}
   document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){location.hash=b.dataset.f==='all'?'':b.dataset.f;setFilter(b.dataset.f)}});
