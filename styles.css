@@ -291,3 +291,6 @@ details.ch ul{margin:0;padding:0 22px 14px 52px;color:var(--muted);font-size:.9r
 .app .app-for{font-size:.88rem;color:var(--muted)}
 .app .app-for b{color:var(--plum)}
 .app .btn{margin-top:auto;align-self:flex-start}
+.apps-intro{text-align:center;color:var(--muted);max-width:62ch;margin:-8px auto 28px}
+#apps{scroll-margin-top:72px}
+@media (min-width:760px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
