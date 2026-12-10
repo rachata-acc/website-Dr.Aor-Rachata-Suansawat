@@ -277,3 +277,17 @@ details.ch ul{margin:0;padding:0 22px 14px 52px;color:var(--muted);font-size:.9r
 .ch-flat{background:var(--white);border-radius:16px;margin-bottom:8px}
 @media (max-width:520px){.mat-book{padding:16px;border-radius:22px}}
 #apps .links a{background:var(--white)}
+
+/* Web applications page */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.app{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--white);border-radius:28px 28px 28px 8px;padding:24px 24px 22px;box-shadow:0 1px 0 var(--line);min-width:0}
+.app-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.app-tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;background:var(--cream);border-radius:999px;padding:3px 12px}
+.app-new{font-size:.72rem;font-weight:600;color:#fff;background:var(--plum);border-radius:999px;padding:3px 10px}
+.app h3{font-size:1.45rem}
+.app h3 small{display:block;font-family:var(--display);font-style:italic;font-size:.72em;color:var(--muted);font-weight:500;margin-top:4px}
+.app p{margin:0;color:var(--ink)}
+.app ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.92rem}
+.app .app-for{font-size:.88rem;color:var(--muted)}
+.app .app-for b{color:var(--plum)}
+.app .btn{margin-top:auto;align-self:flex-start}
